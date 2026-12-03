@@ -28,10 +28,6 @@ private struct DevNullCatRepository: CatRepository {
         fatalError( "CatRepository not injected")
     }
     
-    func fetchFavoriteCats() throws -> [Cat] {
-        fatalError( "CatRepository not injected")
-    }
-    
     func fetchAllCats() throws -> [Cat] {
         fatalError( "CatRepository not injected")
     }

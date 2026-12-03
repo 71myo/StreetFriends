@@ -10,6 +10,7 @@ import SwiftUI
 struct AllCatsGridView: View {
     // MARK: - PROPERTIES
     @Environment(\.catRepository) private var catRepository
+    @Environment(DataRefreshCenter.self) private var refreshCenter
     @Environment(\.dismiss) private var dismiss
     @State private var viewModel = CatsBrowserViewModel(scope: .all)
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 3)
@@ -50,7 +51,7 @@ struct AllCatsGridView: View {
                              results: viewModel.searchResults)
             .animation(.easeInOut(duration: 0.3), value: viewModel.isSearching)
         }
-        .task {
+        .task(id: refreshCenter.version) {
             await MainActor.run { viewModel.load(repo: catRepository) }
         }
     }
@@ -59,4 +60,5 @@ struct AllCatsGridView: View {
 #Preview {
     AllCatsGridView()
         .environment(\.catRepository, PreviewCatRepository())
+        .environment(DataRefreshCenter())
 }

@@ -16,6 +16,6 @@ struct StreetFriendsApp: App {
         WindowGroup {
             ContentView()
         }
-        .modelContainer(SharedModelContainer.container)
+        .modelContainer(SharedModelContainer.appContainer)
     }
 }

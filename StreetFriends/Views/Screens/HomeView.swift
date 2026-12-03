@@ -11,6 +11,7 @@ struct HomeView: View {
     // MARK: - PROPERTIES
     @Environment(\.catRepository) private var catRepository
     @Environment(Router.self) private var router
+    @Environment(DataRefreshCenter.self) private var refreshCenter
     @State private var viewModel = HomeViewModel()
     
     // MARK: - BODY
@@ -79,7 +80,7 @@ struct HomeView: View {
                     }
                 }
         )
-        .task {
+        .task(id: refreshCenter.version) {
             await MainActor.run { viewModel.load(repo: catRepository) }
         }
         .safeAreaInset(edge: .top) {
@@ -113,4 +114,5 @@ struct HomeView: View {
             .environment(Router())
     }
     .environment(\.catRepository, PreviewCatRepository())
+    .environment(DataRefreshCenter())
 }

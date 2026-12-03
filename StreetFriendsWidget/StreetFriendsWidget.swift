@@ -31,7 +31,7 @@ struct Provider: TimelineProvider {
 // MARK: - SwiftData Fetch
 private extension Provider {
     func makeEntry(date: Date) -> SimpleEntry {
-        let context = ModelContext(SharedModelContainer.container)
+        let context = ModelContext(SharedModelContainer.widgetContainer)
         let calendar = Calendar.current
         
         guard let month = MonthlyTopCat.monthInterval(for: date, calendar: calendar) else {
