@@ -42,8 +42,8 @@ final class HomeViewModel {
         }
         
         do {
-            favorites = try repo.fetchFavoriteCats()
             allCats = try repo.fetchAllCats()
+            favorites = allCats.filter(\.isFavorite)
             monthlyTopCat = Self.topCatInThisMonth(from: allCats)
         } catch {
             self.error = error.localizedDescription

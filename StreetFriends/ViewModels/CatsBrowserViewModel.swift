@@ -63,15 +63,15 @@ final class CatsBrowserViewModel {
         defer { isLoading = false }
         
         do {
+            let cats = try repo.fetchAllCats()
+            let favoriteCats = cats.filter(\.isFavorite)
+            
             switch scope {
-            case .all:
-                allCats   = try repo.fetchAllCats()
-                favorites = try repo.fetchFavoriteCats()
+            case .all, .both:
+                allCats   = cats
+                favorites = favoriteCats
             case .favorites:
-                favorites = try repo.fetchFavoriteCats()
-            case .both:
-                favorites = try repo.fetchFavoriteCats()
-                allCats   = try repo.fetchAllCats()
+                favorites = favoriteCats
             }
         } catch {
             self.error = error.localizedDescription
