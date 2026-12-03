@@ -10,7 +10,15 @@ import SwiftData
 
 enum SharedModelContainer {
     static let appGroupID = "group.hyojeong.StreetFriends"
+    static let cloudKitContainerID = "iCloud.com.hyojeong.StreetFriends"
     static let schema = Schema([Cat.self, Encounter.self])
+    
+    /// 앱용: 저장소를 iCloud와 동기화
+    static let appContainer: ModelContainer = makeContainer(cloudKitDatabase: .private(cloudKitContainerID))
+    
+    /// 위젯용: 동기화 없이 저장소 파일을 읽기만 함
+    static let widgetContainer: ModelContainer = makeContainer(cloudKitDatabase: .none)
+    
     static var container: ModelContainer = {
         do {
             guard let groupURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupID)
@@ -26,6 +34,22 @@ enum SharedModelContainer {
         }
     }()
     
+    private static func makeContainer(
+        cloudKitDatabase: ModelConfiguration.CloudKitDatabase
+    ) -> ModelContainer {
+        do {
+            // SwiftData 저장 파일 위치를 App Group 내부로 고정
+            let config = ModelConfiguration(
+                schema: schema,
+                url: storeURL,
+                cloudKitDatabase: cloudKitDatabase
+            )
+            return try ModelContainer(for: schema, configurations: config)
+        } catch {
+            fatalError("ModelContainer 생성 실패: \(error)")
+        }
+    }
+
     static var storeURL: URL {
         guard let groupURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupID)
         else { fatalError("App Group containerURL 생성 실패: \(appGroupID)") }
