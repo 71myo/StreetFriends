@@ -10,6 +10,7 @@ import SwiftUI
 struct CatSelectView: View {
     // MARK: - PROPERTIES
     @Environment(\.catRepository) private var catRepository
+    @Environment(DataRefreshCenter.self) private var refreshCenter
     @Environment(\.dismiss) private var dismiss
     @State private var viewModel = CatsBrowserViewModel(scope: .both)
     @State private var selectedCat: Cat?
@@ -74,7 +75,7 @@ struct CatSelectView: View {
         .navigationDestination(item: $selectedCat) { cat in
             EncounterInputView(existingCat: cat)
         }
-        .task {
+        .task(id: refreshCenter.version) {
             await MainActor.run { viewModel.load(repo: catRepository) }
         }
     }
@@ -83,4 +84,5 @@ struct CatSelectView: View {
 #Preview {
     CatSelectView()
         .environment(\.catRepository, PreviewCatRepository())
+        .environment(DataRefreshCenter())
 }

@@ -7,6 +7,9 @@
 
 import SwiftUI
 import SwiftData
+import CoreData
+import Combine
+import WidgetKit
 
 struct ContentView: View {
     // MARK: - PROPERTY
@@ -16,6 +19,7 @@ struct ContentView: View {
     @State private var isLaunch: Bool = true
     @State private var deepLink = DeepLinkStore.shared
     @State private var toastCenter = ToastCenter()
+    @State private var refreshCenter = DataRefreshCenter()
     
     // MARK: - BODY
     var body: some View {
@@ -48,6 +52,7 @@ struct ContentView: View {
             .environment(\.catRepository, SwiftDataCatRepository(context: modelContext))
             .environment(router)
             .environment(toastCenter)
+            .environment(refreshCenter)
             .overlay(alignment: .top) {
                 if let toast = toastCenter.current {
                     ToastMessage(kind: toast.kind)
@@ -61,6 +66,13 @@ struct ContentView: View {
             .animation(.easeInOut(duration: 0.25), value: toastCenter.current)
             .onChange(of: scenePhase, initial: true) { _, phase in
                 guard phase == .active else { return }
+                refreshCenter.refresh()
+                let repo = SwiftDataCatRepository(context: modelContext)
+                AnniversaryNotificationScheduler.reschedule(cats: (try? repo.fetchAllCats()) ?? [])
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange).debounce(for: .seconds(1), scheduler: RunLoop.main)) { _ in
+                refreshCenter.refresh()
+                WidgetCenter.shared.reloadAllTimelines()
                 let repo = SwiftDataCatRepository(context: modelContext)
                 AnniversaryNotificationScheduler.reschedule(cats: (try? repo.fetchAllCats()) ?? [])
             }
