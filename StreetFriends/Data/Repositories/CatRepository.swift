@@ -34,9 +34,6 @@ protocol CatRepository {
     // 고양이에 좋아요 기능
     func setFavorite(_ cat: Cat, isFavorite: Bool) throws
     
-    // 좋아요한 고양이 불러오기
-    func fetchFavoriteCats() throws -> [Cat]
-    
     // 고양이 삭제
     func deleteCat(_ cat: Cat) throws
     

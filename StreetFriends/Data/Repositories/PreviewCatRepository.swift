@@ -146,11 +146,6 @@ final class PreviewCatRepository: CatRepository {
         cat.isFavorite = isFavorite
     }
     
-    func fetchFavoriteCats() throws -> [Cat] {
-        cats.filter { $0.isFavorite }
-            .sorted { $0.creationDate > $1.creationDate }
-    }
-    
     func deleteCat(_ cat: Cat) throws {
         cats.removeAll { $0.id == cat.id }
     }

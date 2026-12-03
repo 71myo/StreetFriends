@@ -59,14 +59,6 @@ final class SwiftDataCatRepository: CatRepository {
         try context.save()
     }
     
-    func fetchFavoriteCats() throws -> [Cat] {
-        let descriptor = FetchDescriptor<Cat>(
-            predicate: #Predicate { $0.isFavorite == true },
-            sortBy: [SortDescriptor(\.creationDate, order: .reverse)]
-        )
-        return try context.fetch(descriptor)
-    }
-    
     func deleteCat(_ cat: Cat) throws {
         context.delete(cat)
         try context.save()
