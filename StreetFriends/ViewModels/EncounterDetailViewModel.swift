@@ -41,7 +41,7 @@ final class EncounterDetailViewModel {
         
         do {
             guard let encounter = try repo.fetchEncounter(id: encounterID) else {
-                error = "만남 정보를 찾을 수 없습니다."
+                shouldDismiss = true
                 return
             }
             

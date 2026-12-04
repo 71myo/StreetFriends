@@ -10,6 +10,7 @@ import SwiftUI
 struct EncounterDetailView: View {
     // MARK: - PROPERTIES
     @Environment(\.catRepository) private var catRepository
+    @Environment(DataRefreshCenter.self) private var refreshCenter
     @Environment(\.dismiss) private var dismiss
     @Environment(\.displayScale) private var displayScale
     
@@ -69,9 +70,12 @@ struct EncounterDetailView: View {
                     }
             }
         }
-        .task(id: shareCardWidth) {
-            guard shareCardWidth > 0 else { return }
+        .task(id: refreshCenter.version) {
             viewModel.load(using: catRepository)
+            
+            // 공유 카드는 무거워서 화면 전환이 끝난 뒤에 만들기
+            try? await Task.sleep(for: .milliseconds(400))
+            guard !Task.isCancelled, shareCardWidth > 0 else { return }
             viewModel.prepareShareCard(scale: displayScale, width: shareCardWidth)
         }
         .safeAreaInset(edge: .top) {
@@ -154,5 +158,6 @@ struct EncounterDetailView: View {
     NavigationStack {
         EncounterDetailView(encounterID: encounter.id)
             .environment(\.catRepository, repo)
+            .environment(DataRefreshCenter())
     }
 }
