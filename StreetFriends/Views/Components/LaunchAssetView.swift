@@ -8,42 +8,61 @@
 import SwiftUI
 
 struct LaunchAssetView: View {
+    /// 가로로 어디에 붙일지
+    enum HorizontalAnchor {
+        case leading                 // 화면 왼쪽 끝에 붙이기
+        case trailing                // 화면 오른쪽 끝에 붙이기
+        case center(CGFloat)         // 화면 가운데에서 너비의 몇 배만큼 이동
+    }
+    
     // MARK: - PROPERTIES
-    let geometry: GeometryProxy
-    let imageName: String
+    let size: CGSize                 // 화면 전체 크기
+    let image: ImageResource
     let widthMultiplier: CGFloat
-    let xOffsetMultiplier: CGFloat
-    let yOffsetMultiplier: CGFloat
-    let rotationDegrees: Double
-    @Binding var isAnimating: Bool
+    let horizontal: HorizontalAnchor
+    let yOffsetMultiplier: CGFloat   // 화면 가운데에서 높이의 몇 배만큼 이동할지
+    var isWiggling: Bool = false     // true가 되는 순간 한 번 흔들림
+
+    private var imageWidth: CGFloat { size.width * widthMultiplier }
+
+    private var centerX: CGFloat {
+        switch horizontal {
+        case .leading:            return imageWidth / 2
+        case .trailing:           return size.width - imageWidth / 2
+        case .center(let offset): return size.width * (0.5 + offset)
+        }
+    }
     
     // MARK: - BODY
     var body: some View {
-        Image(imageName)
+        Image(image)
             .resizable()
             .scaledToFit()
-            .frame(width: geometry.size.width * widthMultiplier)
-            .shadow(color: .black.opacity(0.25), radius: 2, x: 0, y: 2)
-            .rotationEffect(.degrees(isAnimating ? rotationDegrees : -rotationDegrees))
-            .animation(
-                .easeInOut(duration: 0.3).repeatCount(5),
-                value: isAnimating
+            .frame(width: size.width * widthMultiplier)
+            .keyframeAnimator(initialValue: 0.0, trigger: isWiggling) { content, angle in
+                content.rotationEffect(.degrees(angle))
+            } keyframes: { _ in
+                // 0도 → 오른쪽 → 왼쪽 → 오른쪽 → 0도 (약 0.9초)
+                CubicKeyframe(6, duration: 0.15)
+                CubicKeyframe(-6, duration: 0.3)
+                CubicKeyframe(6, duration: 0.3)
+                CubicKeyframe(0, duration: 0.15)
+            }
+            .position(
+                x: centerX,
+                y: size.height * (0.5 + yOffsetMultiplier)
             )
-            .offset(
-                x: geometry.size.width * xOffsetMultiplier,
-                y: geometry.size.height * yOffsetMultiplier
-            )
+            .accessibilityHidden(true)
     }
 }
 
 #Preview {
     GeometryReader { geometry in
-        LaunchAssetView(geometry: geometry,
-                        imageName: "imgCat1",
+        LaunchAssetView(size: geometry.size,
+                        image: .imgCat1,
                         widthMultiplier: 0.5,
-                        xOffsetMultiplier: 0,
+                        horizontal: .leading,
                         yOffsetMultiplier: 0,
-                        rotationDegrees: 15,
-                        isAnimating: .constant(true))
+                        isWiggling: false)
     }
 }
