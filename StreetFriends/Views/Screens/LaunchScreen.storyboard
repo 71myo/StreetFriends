@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="EHf-IW-A2E">
+            <objects>
+                <viewController id="01J-lp-oVM" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="imgBackground" translatesAutoresizingMaskIntoConstraints="NO" id="KUC-DE-NqQ" userLabel="imgBackground">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="effectExclamation" translatesAutoresizingMaskIntoConstraints="NO" id="Img-01-Lch" userLabel="effectExclamation">
+                                <rect key="frame" x="77.6175" y="20.6638" width="17.685" height="43.8724"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="Img-01-Lch" secondAttribute="height" multiplier="52:129" id="Asp-01-Lch"/>
+                                </constraints>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="imgCat1" translatesAutoresizingMaskIntoConstraints="NO" id="Img-02-Lch" userLabel="imgCat1">
+                                <rect key="frame" x="0" y="47.1126" width="196.5" height="195.4548"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="Img-02-Lch" secondAttribute="height" multiplier="564:561" id="Asp-02-Lch"/>
+                                </constraints>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="effectBrackets" translatesAutoresizingMaskIntoConstraints="NO" id="Img-03-Lch" userLabel="effectBrackets">
+                                <rect key="frame" x="214.185" y="123.0084" width="176.85" height="179.9832"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="Img-03-Lch" secondAttribute="height" multiplier="508:517" id="Asp-03-Lch"/>
+                                </constraints>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="imgCat2" translatesAutoresizingMaskIntoConstraints="NO" id="Img-04-Lch" userLabel="imgCat2">
+                                <rect key="frame" x="196.5" y="19.2887" width="196.5" height="285.1826"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="Img-04-Lch" secondAttribute="height" multiplier="534:775" id="Asp-04-Lch"/>
+                                </constraints>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="imgStreetText" translatesAutoresizingMaskIntoConstraints="NO" id="Img-05-Lch" userLabel="imgStreetText">
+                                <rect key="frame" x="29.475" y="262.1736" width="255.45" height="157.2528"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="Img-05-Lch" secondAttribute="height" multiplier="744:458" id="Asp-05-Lch"/>
+                                </constraints>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="imgFriendsText" translatesAutoresizingMaskIntoConstraints="NO" id="Img-06-Lch" userLabel="imgFriendsText">
+                                <rect key="frame" x="133.62" y="358.2592" width="235.8" height="135.4816"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="Img-06-Lch" secondAttribute="height" multiplier="684:393" id="Asp-06-Lch"/>
+                                </constraints>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="imgCat3" translatesAutoresizingMaskIntoConstraints="NO" id="Img-07-Lch" userLabel="imgCat3">
+                                <rect key="frame" x="3.93" y="372.5455" width="188.64" height="158.029"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="Img-07-Lch" secondAttribute="height" multiplier="493:413" id="Asp-07-Lch"/>
+                                </constraints>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="effectZz" translatesAutoresizingMaskIntoConstraints="NO" id="Img-08-Lch" userLabel="effectZz">
+                                <rect key="frame" x="25.545" y="481.336" width="27.51" height="42.6879"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="Img-08-Lch" secondAttribute="height" multiplier="87:135" id="Asp-08-Lch"/>
+                                </constraints>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="imgCat4" translatesAutoresizingMaskIntoConstraints="NO" id="Img-09-Lch" userLabel="imgCat4">
+                                <rect key="frame" x="0" y="574.0799" width="184.71" height="232.0803"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="Img-09-Lch" secondAttribute="height" multiplier="542:681" id="Asp-09-Lch"/>
+                                </constraints>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="effectWave" translatesAutoresizingMaskIntoConstraints="NO" id="Img-10-Lch" userLabel="effectWave">
+                                <rect key="frame" x="165.06" y="711.0743" width="39.3" height="43.2914"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="Img-10-Lch" secondAttribute="height" multiplier="128:141" id="Asp-10-Lch"/>
+                                </constraints>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="imgCat5" translatesAutoresizingMaskIntoConstraints="NO" id="Img-11-Lch" userLabel="imgCat5">
+                                <rect key="frame" x="149.34" y="608.1485" width="243.66" height="232.103"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="Img-11-Lch" secondAttribute="height" multiplier="759:723" id="Asp-11-Lch"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Bcu-3y-fUS"/>
+                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="KUC-DE-NqQ" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="I1u-Y5-kZD"/>
+                            <constraint firstAttribute="bottom" secondItem="KUC-DE-NqQ" secondAttribute="bottom" id="SOi-CD-6Mk"/>
+                            <constraint firstItem="KUC-DE-NqQ" firstAttribute="trailing" secondItem="Ze5-6b-2t3" secondAttribute="trailing" id="T9k-38-vJC"/>
+                            <constraint firstItem="KUC-DE-NqQ" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="tpH-vk-lXB"/>
+                            <constraint firstItem="Img-01-Lch" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" multiplier="0.045" id="Wid-01-Lch"/>
+                            <constraint firstItem="Img-01-Lch" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" multiplier="0.44" id="CnX-01-Lch"/>
+                            <constraint firstItem="Img-01-Lch" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" multiplier="0.1" id="CnY-01-Lch"/>
+                            <constraint firstItem="Img-02-Lch" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" multiplier="0.5" id="Wid-02-Lch"/>
+                            <constraint firstItem="Img-02-Lch" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="Ldg-02-Lch"/>
+                            <constraint firstItem="Img-02-Lch" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" multiplier="0.34" id="CnY-02-Lch"/>
+                            <constraint firstItem="Img-03-Lch" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" multiplier="0.45" id="Wid-03-Lch"/>
+                            <constraint firstItem="Img-03-Lch" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" multiplier="1.54" id="CnX-03-Lch"/>
+                            <constraint firstItem="Img-03-Lch" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" multiplier="0.5" id="CnY-03-Lch"/>
+                            <constraint firstItem="Img-04-Lch" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" multiplier="0.5" id="Wid-04-Lch"/>
+                            <constraint firstItem="Img-04-Lch" firstAttribute="trailing" secondItem="Ze5-6b-2t3" secondAttribute="trailing" id="Trl-04-Lch"/>
+                            <constraint firstItem="Img-04-Lch" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" multiplier="0.38" id="CnY-04-Lch"/>
+                            <constraint firstItem="Img-05-Lch" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" multiplier="0.65" id="Wid-05-Lch"/>
+                            <constraint firstItem="Img-05-Lch" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" multiplier="0.8" id="CnX-05-Lch"/>
+                            <constraint firstItem="Img-05-Lch" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" multiplier="0.8" id="CnY-05-Lch"/>
+                            <constraint firstItem="Img-06-Lch" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" multiplier="0.6" id="Wid-06-Lch"/>
+                            <constraint firstItem="Img-06-Lch" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" multiplier="1.28" id="CnX-06-Lch"/>
+                            <constraint firstItem="Img-06-Lch" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="CnY-06-Lch"/>
+                            <constraint firstItem="Img-07-Lch" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" multiplier="0.48" id="Wid-07-Lch"/>
+                            <constraint firstItem="Img-07-Lch" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" multiplier="0.5" id="CnX-07-Lch"/>
+                            <constraint firstItem="Img-07-Lch" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" multiplier="1.06" id="CnY-07-Lch"/>
+                            <constraint firstItem="Img-08-Lch" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" multiplier="0.07" id="Wid-08-Lch"/>
+                            <constraint firstItem="Img-08-Lch" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" multiplier="0.2" id="CnX-08-Lch"/>
+                            <constraint firstItem="Img-08-Lch" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" multiplier="1.18" id="CnY-08-Lch"/>
+                            <constraint firstItem="Img-09-Lch" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" multiplier="0.47" id="Wid-09-Lch"/>
+                            <constraint firstItem="Img-09-Lch" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="Ldg-09-Lch"/>
+                            <constraint firstItem="Img-09-Lch" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" multiplier="1.62" id="CnY-09-Lch"/>
+                            <constraint firstItem="Img-10-Lch" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" multiplier="0.1" id="Wid-10-Lch"/>
+                            <constraint firstItem="Img-10-Lch" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" multiplier="0.94" id="CnX-10-Lch"/>
+                            <constraint firstItem="Img-10-Lch" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" multiplier="1.72" id="CnY-10-Lch"/>
+                            <constraint firstItem="Img-11-Lch" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" multiplier="0.62" id="Wid-11-Lch"/>
+                            <constraint firstItem="Img-11-Lch" firstAttribute="trailing" secondItem="Ze5-6b-2t3" secondAttribute="trailing" id="Trl-11-Lch"/>
+                            <constraint firstItem="Img-11-Lch" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" multiplier="1.7" id="CnY-11-Lch"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="52.671755725190835" y="374.64788732394368"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="effectBrackets" width="169.3333" height="172.3333"/>
+        <image name="effectExclamation" width="17.3333" height="43"/>
+        <image name="effectWave" width="42.6667" height="47"/>
+        <image name="effectZz" width="29" height="45"/>
+        <image name="imgBackground" width="375" height="812"/>
+        <image name="imgCat1" width="188" height="187"/>
+        <image name="imgCat2" width="178" height="258.3333"/>
+        <image name="imgCat3" width="164.3333" height="137.6667"/>
+        <image name="imgCat4" width="180.6667" height="227"/>
+        <image name="imgCat5" width="253" height="241"/>
+        <image name="imgFriendsText" width="228" height="131"/>
+        <image name="imgStreetText" width="248" height="152.6667"/>
+    </resources>
+</document>
