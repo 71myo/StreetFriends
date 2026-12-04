@@ -19,12 +19,16 @@ final class ICloudAccountMonitor {
         case unavailable  // 확인 불가 (제한, 일시적 오류, 네트워크 등)
     }
 
-    private(set) var status: Status = .checking
-
-    private let container = CKContainer(identifier: SharedModelContainer.cloudKitContainerID)
+    private(set) var status: Status
+    
+    /// 프리뷰에서는 원하는 상태를 넣어 확인할 수 있게
+    init(status: Status = .checking) {
+        self.status = status
+    }
 
     /// iCloud 로그인 상태를 다시 확인
     func refresh() async {
+        let container = CKContainer(identifier: SharedModelContainer.cloudKitContainerID)
         do {
             let accountStatus = try await container.accountStatus()
             switch accountStatus {
