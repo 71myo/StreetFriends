@@ -28,7 +28,7 @@ struct HomeView: View {
             Background()
             
             if viewModel.isEmptyState {
-                EmptyCatView()
+                EmptyCatView(iCloudStatus: iCloudMonitor.status)
                     .accessibilityHidden(viewModel.isSearching)
             } else {
                 ScrollView {
