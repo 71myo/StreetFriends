@@ -17,6 +17,7 @@ final class HomeViewModel {
     // 데이터 상태
     var favorites: [Cat] = []
     var allCats: [Cat] = []
+    var favoriteIDs: Set<UUID> { Set(favorites.map(\.id)) }
     var isLoading: Bool = false
     var error: String?
     var isEmptyState: Bool {

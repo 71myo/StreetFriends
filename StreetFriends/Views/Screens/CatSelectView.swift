@@ -41,6 +41,7 @@ struct CatSelectView: View {
                                           destination: { AllCatsGridView() })
                         
                         CatsGridView(cats: viewModel.displayedCats,
+                                     favoriteIDs: viewModel.favoriteIDs,
                                      destination: { cat in
                             EncounterInputView(existingCat: cat)
                         },

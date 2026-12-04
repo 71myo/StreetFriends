@@ -10,6 +10,7 @@ import SwiftUI
 struct CatsGridView<Destination: View>: View {
     // MARK: - PROPERTIES
     let cats: [Cat]
+    let favoriteIDs: Set<UUID>
     var columns: Int = 3
     var spacing: CGFloat = 4
     let destination: (Cat) -> Destination
@@ -28,7 +29,7 @@ struct CatsGridView<Destination: View>: View {
                     CatSquareView(
                         catImageData: cat.profilePhoto,
                         type: .favorite(
-                            isOn: cat.isFavorite,
+                            isOn: favoriteIDs.contains(cat.id),
                             name: cat.name,
                             action: { onToggleFavorite(cat) }
                         )
@@ -40,5 +41,8 @@ struct CatsGridView<Destination: View>: View {
 }
 
 #Preview {
-    CatsGridView(cats: [.previewOne, .previewTwo, .previewThree], destination: { _ in EmptyView()}, onToggleFavorite: { _ in })
+    CatsGridView(cats: [.previewOne, .previewTwo, .previewThree],
+                     favoriteIDs: [Cat.previewOne.id],
+                     destination: { _ in EmptyView() },
+                     onToggleFavorite: { _ in })
 }

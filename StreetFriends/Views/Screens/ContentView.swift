@@ -22,6 +22,7 @@ struct ContentView: View {
     @State private var toastCenter = ToastCenter()
     @State private var refreshCenter = DataRefreshCenter()
     @State private var iCloudMonitor = ICloudAccountMonitor()
+    private var catRepository: CatRepository { SwiftDataCatRepository(context: modelContext) }
     
     // MARK: - BODY
     var body: some View {
@@ -45,13 +46,11 @@ struct ContentView: View {
                         case .catNameInput: CatNameInputView()
                         case .encounterInput(let name): EncounterInputView(newCatName: name)
                         case .catDetail(let catID):
-                            if let cat = try? SwiftDataCatRepository(context: modelContext).fetchCat(id: catID) {
-                                CatDetailView(cat: cat)
-                            }
+                            CatDetailView(catID: catID)
                         }
                     }
             }
-            .environment(\.catRepository, SwiftDataCatRepository(context: modelContext))
+            .environment(\.catRepository, catRepository)
             .environment(router)
             .environment(toastCenter)
             .environment(refreshCenter)
@@ -71,14 +70,12 @@ struct ContentView: View {
                 guard phase == .active else { return }
                 refreshCenter.refresh()
                 Task { await iCloudMonitor.refresh() }
-                let repo = SwiftDataCatRepository(context: modelContext)
-                AnniversaryNotificationScheduler.reschedule(cats: (try? repo.fetchAllCats()) ?? [])
+                rescheduleAnniversaries()
             }
             .onReceive(NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange).debounce(for: .seconds(1), scheduler: RunLoop.main)) { _ in
                 refreshCenter.refresh()
                 WidgetCenter.shared.reloadAllTimelines()
-                let repo = SwiftDataCatRepository(context: modelContext)
-                AnniversaryNotificationScheduler.reschedule(cats: (try? repo.fetchAllCats()) ?? [])
+                rescheduleAnniversaries()
             }
             .onReceive(NotificationCenter.default.publisher(for: .CKAccountChanged).receive(on: RunLoop.main)) { _ in
                 Task { await iCloudMonitor.refresh() }
@@ -90,6 +87,11 @@ struct ContentView: View {
                 deepLink.pendingCatID = nil      // 한 번 처리했으면 비우기
             }
         }
+    }
+    
+    // MARK: - FUNCTIONS
+    private func rescheduleAnniversaries() {
+        AnniversaryNotificationScheduler.reschedule(cats: (try? catRepository.fetchAllCats()) ?? [])
     }
 }
 

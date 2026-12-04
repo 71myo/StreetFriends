@@ -11,11 +11,7 @@ struct CatNameInputView: View {
     // MARK: - PROPERTIES
     @Environment(\.catRepository) private var catRepository
     @Environment(Router.self) private var router
-    @State private var name: String = ""
-    @State private var existingNames: Set<String> = []
-    private var trimmedName: String { Cat.normalizedName(name) }
-    private var isDuplicate: Bool { existingNames.contains(trimmedName) }
-    private var canGoNext: Bool { !trimmedName.isEmpty && !isDuplicate }
+    @State private var viewModel = CatNameInputViewModel()
     @FocusState private var nameFocused: Bool
     
     // MARK: - BODY
@@ -33,22 +29,22 @@ struct CatNameInputView: View {
                         .fixedSize(horizontal: false, vertical: true) // 세로로 줄이지 않기
                     VStack(alignment: .leading, spacing: 8) {
                         AppInputField(
-                            text: $name,
+                            text: $viewModel.name,
                             placeholder: "\(Cat.nameMaxLength)글자 이하로 입력해 주세요.",
                             maxLength: Cat.nameMaxLength,
                             externalFocus: $nameFocused,
-                            accessibilityHintText: isDuplicate ? DuplicateNameNotice.message : "") { _ in }
+                            accessibilityHintText: viewModel.isDuplicate ? DuplicateNameNotice.message : "") { _ in }
                             .padding(10)
                             .frame(minHeight: 44)
                             .background(Color.white)
                             .clipShape(RoundedRectangle(cornerRadius: 8))
-                            .inputFieldBorder(isError: isDuplicate)
+                            .inputFieldBorder(isError: viewModel.isDuplicate)
                         
-                        if isDuplicate {
+                        if viewModel.isDuplicate {
                             DuplicateNameNotice()
                         }
                     }
-                    .animation(DuplicateNameNotice.animation, value: isDuplicate)
+                    .animation(DuplicateNameNotice.animation, value: viewModel.isDuplicate)
                 } //: 콘텐츠 VSTACK
                 .padding(.horizontal, 20)
                 .padding(.vertical, 40)
@@ -68,17 +64,17 @@ struct CatNameInputView: View {
                           trailing: {})
         }
         .safeAreaInset(edge: .bottom) {
-            PrimaryButton(kind: .next, isEnabled: canGoNext) {
-                router.push(.encounterInput(catName: trimmedName))
+            PrimaryButton(kind: .next, isEnabled: viewModel.canGoNext) {
+                router.push(.encounterInput(catName: viewModel.trimmedName))
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 12)
         }
         .onAppear {
-            name = trimmedName
+            viewModel.name = viewModel.trimmedName
         }
         .task {
-            existingNames = (try? catRepository.catNames(excluding: nil)) ?? []
+            viewModel.loadExistingNames(using: catRepository)
         }
     }
 }

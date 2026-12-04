@@ -55,6 +55,11 @@ final class EncounterInputViewModel {
             case .newCat(let name):
                 _ = try repo.createCatWithFirstEncounter(name: name, date: date, note: note, photoData: photoData)
                 
+                // 새 친구가 생기면 기념일 알림 권한 요청 + 다시 예약
+                AnniversaryNotificationScheduler.requestAuthorizationAndReschedule(
+                    cats: (try? repo.fetchAllCats()) ?? []
+                )
+                
             case .existingCat(let cat):
                 try repo.addEncounter(to: cat, date: date, note: note, photoData: photoData)
             }

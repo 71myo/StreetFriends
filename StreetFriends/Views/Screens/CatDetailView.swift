@@ -10,6 +10,7 @@ import SwiftUI
 struct CatDetailView: View {
     // MARK: - PROPERTIES
     @Environment(\.catRepository) private var catRepository
+    @Environment(DataRefreshCenter.self) private var refreshCenter
     @Environment(\.dismiss) private var dismiss
     @Environment(\.displayScale) private var displayScale
 
@@ -19,8 +20,8 @@ struct CatDetailView: View {
     @State private var shareCardWidth: CGFloat = 0
     private var isCollapsed: Bool { headerProgress >= 0.85 }
     
-    init(cat: Cat) {
-        _viewModel = State(initialValue: CatDetailViewModel(cat: cat))
+    init(catID: UUID) {
+        _viewModel = State(initialValue: CatDetailViewModel(catID: catID))
     }
     
     // MARK: - BODY
@@ -33,17 +34,15 @@ struct CatDetailView: View {
                                       onProgress: { headerProgress = $0 }
             ) { progress, safeArea in
                 // MARK: - HEADER
-                CatDetailHeader(imageData: viewModel.cat.profilePhoto,
+                CatDetailHeader(imageData: viewModel.profilePhoto,
                                 maxHeight: 284,
                                 fadeProgress: progress,
-                                info: .init(name: viewModel.cat.name,
-                                            firstMetDate: viewModel.cat.firstMetDate?.yearMonthKR ?? "미정"))
+                                info: .init(name: viewModel.name,
+                                            firstMetDate: viewModel.firstMetDateText))
             } content: {
                 // MARK: - CONTENT
                 VStack(spacing: 40) {
-                    let encounters = viewModel.cat.encounterList.sorted { $0.date > $1.date }
-                    
-                    ForEach(encounters) { encounter in
+                    ForEach(viewModel.encounters) { encounter in
                         PolaroidCardView(
                             info: .detail(encounter: encounter,
                                           catImageData: encounter.photo,
@@ -70,13 +69,20 @@ struct CatDetailView: View {
                     }
             }
         }
-        .task(id: shareCardWidth) {
-            guard shareCardWidth > 0 else { return }
+        .task(id: refreshCenter.version) {
+            viewModel.load(using: catRepository)
+            
+            // 공유 카드는 무거워서 화면 전환이 끝난 뒤에 만들기
+            try? await Task.sleep(for: .milliseconds(400))
+            guard !Task.isCancelled, shareCardWidth > 0 else { return }
             viewModel.prepareShareCard(scale: displayScale, width: shareCardWidth)
+        }
+        .onChange(of: viewModel.shouldDismiss) { _, shouldDismiss in
+            if shouldDismiss { dismiss() }
         }
         .safeAreaInset(edge: .top) {
             NavigationBar(
-                title: isCollapsed ? viewModel.cat.name : "",
+                title: isCollapsed ? viewModel.name : "",
                 style: isCollapsed ? .solid : .clear,
                 leading: {
                     Button { dismiss() }
@@ -87,29 +93,31 @@ struct CatDetailView: View {
                     HStack(spacing: 0) {
                         Button {
                             Haptic.favoriteToggled()
-                            viewModel.togggleFavorite(using: catRepository)
+                            viewModel.toggleFavorite(using: catRepository)
                         } label: {
-                            Image(viewModel.cat.isFavorite ? .selectTrue : .selectFalse)
+                            Image(viewModel.isFavorite ? .selectTrue : .selectFalse)
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 24, height: 24)
                                 .barIconTapArea()
                         }
-                        .barIconAccessibility("즐겨찾기", systemImage: viewModel.cat.isFavorite ? "heart.fill" : "heart")
-                        .accessibilityAddTraits(viewModel.cat.isFavorite ? .isSelected : [])
+                        .barIconAccessibility("즐겨찾기", systemImage: viewModel.isFavorite ? "heart.fill" : "heart")
+                        .accessibilityAddTraits(viewModel.isFavorite ? .isSelected : [])
                         Menu {
-                            NavigationLink {
-                                CatDetailEditView(cat: viewModel.cat)
-                            } label: {
-                                Text("친구 수정")
+                            if let cat = viewModel.cat {
+                                NavigationLink {
+                                    CatDetailEditView(cat: cat)
+                                } label: {
+                                    Text("친구 수정")
+                                }
                             }
                             
                             if let item = viewModel.shareItem,
-                               let data = viewModel.cat.profilePhoto,
+                               let data = viewModel.profilePhoto,
                                let preview = UIImage(data: data) {
                                 ShareLink(item: item,
-                                          message: Text("귀여운 친구 \(viewModel.cat.name)\(viewModel.cat.name.eulReul) 소개할게요!"),
-                                          preview: SharePreview("🐾 \(viewModel.cat.name) 🐾", image: Image(uiImage: preview))
+                                          message: Text("귀여운 친구 \(viewModel.name)\(viewModel.name.eulReul) 소개할게요!"),
+                                          preview: SharePreview("🐾 \(viewModel.name) 🐾", image: Image(uiImage: preview))
                                 ) { Text("친구 공유") }
                             }
                             
@@ -128,10 +136,9 @@ struct CatDetailView: View {
         }
         .overlay {
             if showDeleteAlert {
-                CustomAlert(role: .delete(name: viewModel.cat.name),
+                CustomAlert(role: .delete(name: viewModel.name),
                             isPresented: $showDeleteAlert) {
                     viewModel.delete(repo: catRepository)
-                    dismiss()
                 } rightAction: { }
             }
         }
@@ -139,8 +146,12 @@ struct CatDetailView: View {
 }
 
 #Preview {
+    let cat = Cat.previewOne
+    let repo = PreviewCatRepository(cats: [cat])
+    
     NavigationStack {
-        CatDetailView(cat: .previewOne)
+        CatDetailView(catID: cat.id)
+            .environment(\.catRepository, repo)
+            .environment(DataRefreshCenter())
     }
 }
-

@@ -42,7 +42,7 @@ struct HomeView: View {
                                 PolaroidCardView(info: .home(cat: top.cat, catImageData: top.cat.profilePhoto,
                                                              catName: top.cat.name,
                                                              monthlyEncountersCount: top.count),
-                                                 destination: { CatDetailView(cat: top.cat) })
+                                                 destination: { CatDetailView(catID: top.cat.id) })
                             } else {
                                 PolaroidCardView(info: .homeEmpty, destination: { EmptyView() })
                             }
@@ -55,7 +55,7 @@ struct HomeView: View {
                                               destination: { FavoriteCatsGridView() })
                             
                             FavoriteCatsHScroll(cats: viewModel.favorites,
-                                                destination: { cat in CatDetailView(cat: cat) },
+                                                destination: { cat in CatDetailView(catID: cat.id) },
                                                 onToggleFavorite: { cat in viewModel.toggleFavorite(cat: cat, repo: catRepository) })
                         }
                         
@@ -66,7 +66,8 @@ struct HomeView: View {
                                               destination: { AllCatsGridView() })
                             
                             CatsGridView(cats: viewModel.allCats,
-                                         destination: { cat in CatDetailView(cat: cat) },
+                                         favoriteIDs: viewModel.favoriteIDs,
+                                         destination: { cat in CatDetailView(catID: cat.id) },
                                          onToggleFavorite: { cat in viewModel.toggleFavorite(cat: cat, repo: catRepository) })
                         }
                     } //: 전체 VSTACK

@@ -54,7 +54,7 @@ struct CatSearchOverlay: View {
                                     VStack(spacing: 0) {
                                         ForEach(results) { cat in
                                             NavigationLink {
-                                                CatDetailView(cat: cat)
+                                                CatDetailView(catID: cat.id)
                                             } label: {
                                                 CatSearchRow(cat: cat, query: trimmed)
                                             }
