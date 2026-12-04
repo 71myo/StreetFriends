@@ -10,19 +10,45 @@ import Observation
 
 @Observable
 final class CatDetailViewModel {
-    var cat: Cat
+    private let catID: UUID
+    private(set) var cat: Cat?
+    
     var isWorking: Bool = false
     var error: String?
+    var shouldDismiss: Bool = false // 고양이가 없어지면 화면 닫기
     
     var shareItem: SharePNG?
     
-    init(cat: Cat) {
-        self.cat = cat
+    // MARK: - 화면에 보여 줄 값 (고양이가 없을 때도 안전하게)
+    var name: String { cat?.name ?? "" }
+    var profilePhoto: Data? { cat?.profilePhoto }
+    var isFavorite: Bool { cat?.isFavorite ?? false }
+    var firstMetDateText: String { cat?.firstMetDate?.yearMonthKR ?? "미정" }
+    var encounters: [Encounter] {
+        (cat?.encounterList ?? []).sorted { $0.date > $1.date }
+    }
+    
+    init(catID: UUID) {
+        self.catID = catID
     }
     
     @MainActor
-    func togggleFavorite(using repo: CatRepository) {
-        guard !isWorking else { return }
+    func load(using repo: CatRepository) {
+        do {
+            guard let fetched = try repo.fetchCat(id: catID) else {
+                cat = nil
+                shouldDismiss = true
+                return
+            }
+            cat = fetched
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+    
+    @MainActor
+    func toggleFavorite(using repo: CatRepository) {
+        guard let cat, !isWorking else { return }
         isWorking = true
         defer { isWorking = false }
         
@@ -35,27 +61,25 @@ final class CatDetailViewModel {
     
     @MainActor
     func delete(repo: CatRepository) {
+        guard let cat else { return }
         do {
             try repo.deleteCat(cat)
+            self.cat = nil
+            shouldDismiss = true
         } catch {
             self.error = error.localizedDescription
         }
     }
     
-    func makeEditorViewModel() -> CatDetailEditViewModel {
-        .init(cat: cat)
-    }
-    
     @MainActor
     func prepareShareCard(scale: CGFloat, width: CGFloat) {
-        guard #available(iOS 16.0, *) else { return }
+        guard let cat, let firstMetDate = cat.firstMetDate else { return }
 
-        let count = cat.encounterList.count
-        let photo = cat.profilePhoto.flatMap(UIImage.init)
-        let firstMetDate = cat.firstMetDate
-        
         let card = PolaroidShareCardView(
-            mode: .cat(photo: photo, name: cat.name, totalEncountersCount: count, date: firstMetDate!),
+            mode: .cat(photo: cat.profilePhoto.flatMap(UIImage.init),
+                       name: cat.name,
+                       totalEncountersCount: cat.encounterList.count,
+                       date: firstMetDate),
             cardWidth: width
         )
         

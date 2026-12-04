@@ -45,9 +45,7 @@ struct ContentView: View {
                         case .catNameInput: CatNameInputView()
                         case .encounterInput(let name): EncounterInputView(newCatName: name)
                         case .catDetail(let catID):
-                            if let cat = try? SwiftDataCatRepository(context: modelContext).fetchCat(id: catID) {
-                                CatDetailView(cat: cat)
-                            }
+                            CatDetailView(catID: catID)
                         }
                     }
             }
