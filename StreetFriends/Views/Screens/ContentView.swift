@@ -10,6 +10,7 @@ import SwiftData
 import CoreData
 import Combine
 import WidgetKit
+import CloudKit
 
 struct ContentView: View {
     // MARK: - PROPERTY
@@ -20,6 +21,7 @@ struct ContentView: View {
     @State private var deepLink = DeepLinkStore.shared
     @State private var toastCenter = ToastCenter()
     @State private var refreshCenter = DataRefreshCenter()
+    @State private var iCloudMonitor = ICloudAccountMonitor()
     
     // MARK: - BODY
     var body: some View {
@@ -53,6 +55,7 @@ struct ContentView: View {
             .environment(router)
             .environment(toastCenter)
             .environment(refreshCenter)
+            .environment(iCloudMonitor)
             .overlay(alignment: .top) {
                 if let toast = toastCenter.current {
                     ToastMessage(kind: toast.kind)
@@ -67,6 +70,7 @@ struct ContentView: View {
             .onChange(of: scenePhase, initial: true) { _, phase in
                 guard phase == .active else { return }
                 refreshCenter.refresh()
+                Task { await iCloudMonitor.refresh() }
                 let repo = SwiftDataCatRepository(context: modelContext)
                 AnniversaryNotificationScheduler.reschedule(cats: (try? repo.fetchAllCats()) ?? [])
             }
@@ -75,6 +79,9 @@ struct ContentView: View {
                 WidgetCenter.shared.reloadAllTimelines()
                 let repo = SwiftDataCatRepository(context: modelContext)
                 AnniversaryNotificationScheduler.reschedule(cats: (try? repo.fetchAllCats()) ?? [])
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .CKAccountChanged).receive(on: RunLoop.main)) { _ in
+                Task { await iCloudMonitor.refresh() }
             }
             .onChange(of: deepLink.pendingCatID, initial: true) { _, catID in
                 guard let catID else { return }
