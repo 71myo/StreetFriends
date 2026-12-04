@@ -22,38 +22,38 @@ struct LaunchView: View {
                     .clipped()
                 
                 LaunchAssetView(size: size, image: .effectExclamation,
-                                                widthMultiplier: 0.045, xOffsetMultiplier: -0.28, yOffsetMultiplier: -0.46)
+                                widthMultiplier: 0.045, horizontal: .center(-0.28), yOffsetMultiplier: -0.45)
                 
                 LaunchAssetView(size: size, image: .imgCat1,
-                                                widthMultiplier: 0.65, xOffsetMultiplier: -0.35, yOffsetMultiplier: -0.34)
+                                widthMultiplier: 0.50, horizontal: .leading, yOffsetMultiplier: -0.33)
 
                 LaunchAssetView(size: size, image: .effectBrackets,
-                                widthMultiplier: 0.45, xOffsetMultiplier: 0.27, yOffsetMultiplier: -0.26)
+                                widthMultiplier: 0.45, horizontal: .center(0.27), yOffsetMultiplier: -0.25)
 
                 LaunchAssetView(size: size, image: .imgCat2,
-                                widthMultiplier: 0.65, xOffsetMultiplier: 0.35, yOffsetMultiplier: -0.32)
+                                widthMultiplier: 0.50, horizontal: .trailing, yOffsetMultiplier: -0.31)
                 
                 LaunchAssetView(size: size, image: .imgStreetText,
-                                widthMultiplier: 0.65, xOffsetMultiplier: -0.1, yOffsetMultiplier: -0.11)
+                                widthMultiplier: 0.65, horizontal: .center(-0.1), yOffsetMultiplier: -0.10)
                 
                 LaunchAssetView(size: size, image: .imgFriendsText,
-                                widthMultiplier: 0.6, xOffsetMultiplier: 0.14, yOffsetMultiplier: -0.01)
+                                widthMultiplier: 0.6, horizontal: .center(0.14), yOffsetMultiplier: 0)
                 
                 LaunchAssetView(size: size, image: .imgCat3,
-                                                widthMultiplier: 0.48, xOffsetMultiplier: -0.25, yOffsetMultiplier: 0.02,
+                                widthMultiplier: 0.48, horizontal: .center(-0.25), yOffsetMultiplier: 0.03,
                                                 isWiggling: isWiggling)
                 
                 LaunchAssetView(size: size, image: .effectZz,
-                                widthMultiplier: 0.07, xOffsetMultiplier: -0.4, yOffsetMultiplier: 0.09)
+                                widthMultiplier: 0.07, horizontal: .center(-0.4), yOffsetMultiplier: 0.09)
                 
                 LaunchAssetView(size: size, image: .imgCat4,
-                                widthMultiplier: 0.6, xOffsetMultiplier: -0.33, yOffsetMultiplier: 0.31)
+                                widthMultiplier: 0.47, horizontal: .leading, yOffsetMultiplier: 0.31)
                 
                 LaunchAssetView(size: size, image: .effectWave,
-                                widthMultiplier: 0.1, xOffsetMultiplier: -0.03, yOffsetMultiplier: 0.36)
+                                widthMultiplier: 0.1, horizontal: .center(-0.03), yOffsetMultiplier: 0.36)
                 
                 LaunchAssetView(size: size, image: .imgCat5,
-                                widthMultiplier: 0.77, xOffsetMultiplier: 0.27, yOffsetMultiplier: 0.4)
+                                widthMultiplier: 0.62, horizontal: .trailing, yOffsetMultiplier: 0.35)
             } //: ZSTACK
         } //: GEOMETRY
         .ignoresSafeArea()
