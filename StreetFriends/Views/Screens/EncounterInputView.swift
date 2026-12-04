@@ -83,9 +83,6 @@ struct EncounterInputView: View {
                 switch viewModel.target {
                 case .newCat(let name):
                     toastCenter.show(.registerCat(name: name))
-                    AnniversaryNotificationScheduler.requestAuthorizationAndReschedule(
-                        cats: (try? catRepository.fetchAllCats()) ?? []
-                    )
                 case .existingCat(let cat):
                     toastCenter.show(.addEncounter(name: cat.name))
                 }
