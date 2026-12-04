@@ -82,8 +82,10 @@ struct CatSelectView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     CatSelectView()
         .environment(\.catRepository, PreviewCatRepository())
         .environment(DataRefreshCenter())
 }
+#endif

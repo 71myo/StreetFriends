@@ -174,6 +174,7 @@ struct PolaroidCardView<Destination: View>: View {
 }
 
 // MARK: - PREVIEW
+#if DEBUG
 #Preview("home") {
     let cat: Cat = .previewOne
     PolaroidCardView(
@@ -209,3 +210,4 @@ struct PolaroidCardView<Destination: View>: View {
     PolaroidCardView(info: .homeEmpty, destination: { EmptyView() })
         .padding()
 }
+#endif

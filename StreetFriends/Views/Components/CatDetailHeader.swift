@@ -71,7 +71,9 @@ struct CatDetailHeader: View {
     }
 }
 
+#if DEBUG
 #Preview {
     let cat: Cat = .previewOne
     CatDetailHeader(imageData: cat.profilePhoto, maxHeight: 284)
 }
+#endif

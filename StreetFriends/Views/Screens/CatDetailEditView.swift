@@ -140,7 +140,8 @@ struct CatDetailEditView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     CatDetailEditView(cat: .previewOne)
 }
-
+#endif

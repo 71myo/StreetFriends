@@ -150,6 +150,7 @@ struct EncounterDetailView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     let cat = Cat.previewOne
     let encounter = cat.encounterList.first!
@@ -161,3 +162,4 @@ struct EncounterDetailView: View {
             .environment(DataRefreshCenter())
     }
 }
+#endif

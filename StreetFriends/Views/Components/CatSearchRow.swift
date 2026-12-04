@@ -79,6 +79,8 @@ struct CatSearchRow: View {
     }
 }
 
+#if DEBUG
 #Preview {
     CatSearchRow(cat: .previewOne, query: "빵")
 }
+#endif

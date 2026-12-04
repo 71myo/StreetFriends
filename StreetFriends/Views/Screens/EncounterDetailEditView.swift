@@ -101,6 +101,7 @@ struct EncounterDetailEditView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     let cat = Cat.previewOne
     let encounter = cat.encounterList.first!
@@ -109,3 +110,4 @@ struct EncounterDetailEditView: View {
     EncounterDetailEditView(encounterID: encounter.id)
         .environment(\.catRepository, repo)
 }
+#endif

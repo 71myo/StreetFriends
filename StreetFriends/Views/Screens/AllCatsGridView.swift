@@ -58,8 +58,10 @@ struct AllCatsGridView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     AllCatsGridView()
         .environment(\.catRepository, PreviewCatRepository())
         .environment(DataRefreshCenter())
 }
+#endif

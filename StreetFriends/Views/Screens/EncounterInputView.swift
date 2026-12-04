@@ -94,6 +94,7 @@ struct EncounterInputView: View {
     }
 }
 
+#if DEBUG
 #Preview("New Cat Flow") {
     EncounterInputView(newCatName: "찐빵이")
         .environment(Router())
@@ -106,3 +107,4 @@ struct EncounterInputView: View {
         .environment(Router())
         .environment(\.catRepository, PreviewCatRepository())
 }
+#endif

@@ -39,9 +39,11 @@ struct FavoriteCatsHScroll<Destination: View>: View {
     }
 }
 
+#if DEBUG
 #Preview {
     FavoriteCatsHScroll(cats: [.previewOne, .previewTwo, .previewThree],
                         destination: { _ in EmptyView()},
                         onToggleFavorite: {_ in })
         .padding(.horizontal, 20)
 }
+#endif

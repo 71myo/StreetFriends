@@ -79,8 +79,10 @@ struct CatNameInputView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     CatNameInputView()
         .environment(Router())
         .environment(\.catRepository, PreviewCatRepository())
 }
+#endif

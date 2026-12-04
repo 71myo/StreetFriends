@@ -77,6 +77,8 @@ struct CatSearchOverlay: View {
     }
 }
 
+#if DEBUG
 #Preview {
     CatSearchOverlay(isPresented: .constant(true), searchText: .constant("빵"), results: [.previewOne, .previewTwo])
 }
+#endif

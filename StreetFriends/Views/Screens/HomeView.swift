@@ -131,6 +131,7 @@ struct HomeView: View {
     }
 }
 
+#if DEBUG
 #Preview("iCloud login") {
     NavigationStack {
         HomeView()
@@ -152,3 +153,4 @@ struct HomeView: View {
     .environment(DataRefreshCenter())
     .environment(ICloudAccountMonitor(status: .noAccount))
 }
+#endif

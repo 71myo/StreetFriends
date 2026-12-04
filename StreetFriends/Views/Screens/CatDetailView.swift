@@ -145,6 +145,7 @@ struct CatDetailView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     let cat = Cat.previewOne
     let repo = PreviewCatRepository(cats: [cat])
@@ -155,3 +156,4 @@ struct CatDetailView: View {
             .environment(DataRefreshCenter())
     }
 }
+#endif

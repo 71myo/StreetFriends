@@ -59,8 +59,10 @@ struct FavoriteCatsGridView: View {
 }
 
 
+#if DEBUG
 #Preview {
     FavoriteCatsGridView()
         .environment(\.catRepository, PreviewCatRepository())
         .environment(DataRefreshCenter())
 }
+#endif

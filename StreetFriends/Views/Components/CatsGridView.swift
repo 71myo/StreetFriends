@@ -40,9 +40,11 @@ struct CatsGridView<Destination: View>: View {
     }
 }
 
+#if DEBUG
 #Preview {
     CatsGridView(cats: [.previewOne, .previewTwo, .previewThree],
                      favoriteIDs: [Cat.previewOne.id],
                      destination: { _ in EmptyView() },
                      onToggleFavorite: { _ in })
 }
+#endif
