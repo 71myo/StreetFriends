@@ -23,6 +23,7 @@ struct FavoriteCatsGridView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     CatsGridView(cats: viewModel.displayedCats,
+                                 favoriteIDs: viewModel.favoriteIDs,
                                  destination: { cat in CatDetailView(catID: cat.id) },
                                  onToggleFavorite: { cat in viewModel.toggleFavorite(cat: cat, repo: catRepository)})
                 } //: VSTACK

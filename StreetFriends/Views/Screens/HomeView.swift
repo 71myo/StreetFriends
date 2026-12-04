@@ -66,6 +66,7 @@ struct HomeView: View {
                                               destination: { AllCatsGridView() })
                             
                             CatsGridView(cats: viewModel.allCats,
+                                         favoriteIDs: viewModel.favoriteIDs,
                                          destination: { cat in CatDetailView(catID: cat.id) },
                                          onToggleFavorite: { cat in viewModel.toggleFavorite(cat: cat, repo: catRepository) })
                         }
