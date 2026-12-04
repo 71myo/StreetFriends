@@ -12,7 +12,15 @@ struct HomeView: View {
     @Environment(\.catRepository) private var catRepository
     @Environment(Router.self) private var router
     @Environment(DataRefreshCenter.self) private var refreshCenter
+    @Environment(ICloudAccountMonitor.self) private var iCloudMonitor
     @State private var viewModel = HomeViewModel()
+    @AppStorage("isICloudBannerDismissed") private var isBannerDismissed = false
+    
+    private var shouldShowICloudBanner: Bool {
+        iCloudMonitor.status == .noAccount
+        && !viewModel.isEmptyState
+        && !isBannerDismissed
+    }
     
     // MARK: - BODY
     var body: some View {
@@ -20,7 +28,7 @@ struct HomeView: View {
             Background()
             
             if viewModel.isEmptyState {
-                EmptyCatView()
+                EmptyCatView(iCloudStatus: iCloudMonitor.status)
                     .accessibilityHidden(viewModel.isSearching)
             } else {
                 ScrollView {
@@ -83,20 +91,34 @@ struct HomeView: View {
         .task(id: refreshCenter.version) {
             await MainActor.run { viewModel.load(repo: catRepository) }
         }
+        .onChange(of: iCloudMonitor.status) { _, status in
+            if status == .available {
+                isBannerDismissed = false
+            }
+        }
         .safeAreaInset(edge: .top) {
-            NavigationBar(title: "친구들",
-                          leading: {},
-                          trailing: {
-                HStack(spacing: 0) {
-                    Button { viewModel.isSearching = true }
-                    label: { Image(.search).barIconTapArea() }
-                        .barIconAccessibility("검색", image: .search)
-                    
-                    Button { router.push(.addCatChoice) }
-                    label: { Image(.addCatData).barIconTapArea() }
-                        .barIconAccessibility("추억쌓기", image: .addCatData)
+            VStack {
+                NavigationBar(title: "친구들",
+                              leading: {},
+                              trailing: {
+                    HStack(spacing: 0) {
+                        Button { viewModel.isSearching = true }
+                        label: { Image(.search).barIconTapArea() }
+                            .barIconAccessibility("검색", image: .search)
+                        
+                        Button { router.push(.addCatChoice) }
+                        label: { Image(.addCatData).barIconTapArea() }
+                            .barIconAccessibility("추억쌓기", image: .addCatData)
+                    }
+                })
+                
+                if shouldShowICloudBanner {
+                    ICloudSignInBanner {
+                        isBannerDismissed = true
+                    }
+                    .padding(.top, 20)
                 }
-            })
+            }
             .accessibilityHidden(viewModel.isSearching)
         }
         .overlay(alignment: .top) {
@@ -108,11 +130,24 @@ struct HomeView: View {
     }
 }
 
-#Preview {
+#Preview("iCloud login") {
     NavigationStack {
         HomeView()
             .environment(Router())
     }
     .environment(\.catRepository, PreviewCatRepository())
     .environment(DataRefreshCenter())
+    .environment(ICloudAccountMonitor(status: .available))
+}
+
+#Preview("iCloud logout") {
+    let _ = UserDefaults.standard.removeObject(forKey: "isICloudBannerDismissed")
+
+    NavigationStack {
+        HomeView()
+            .environment(Router())
+    }
+    .environment(\.catRepository, PreviewCatRepository())
+    .environment(DataRefreshCenter())
+    .environment(ICloudAccountMonitor(status: .noAccount))
 }
