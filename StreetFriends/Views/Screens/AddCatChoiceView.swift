@@ -27,35 +27,28 @@ struct AddCatChoiceView: View {
                 NavigationLink {
                     CatSelectView()
                 } label: {
-                    ZStack(alignment: .center) {
-                        Image(.addOldFriend)
-                            .resizable()
-                            .scaledToFit()
-                            .padding(.horizontal, 30)
-                        
-                        Text("만났던 친구")
-                            .font(.pretendard(.medium, size: 20))
-                            .foregroundStyle(.blue90)
-                            .offset(x: -3, y: 5)
-                    }
+                    Text("만났던 친구")
+                        .font(.pretendard(.medium, size: 20))
+                        .foregroundStyle(.blue90)
+                        .offset(x: -3, y: 5)
                 }
+                .buttonStyle(FriendChoiceButtonStyle(normalImage: .addOldFriend,
+                                                     pressedImage: .addOldFriendPressed))
+                .padding(.horizontal, 30)
+                
                 Spacer()
                 
                 Button {
                     router.push(.catNameInput)
                 } label: {
-                    ZStack(alignment: .center) {
-                        Image(.addNewFriend)
-                            .resizable()
-                            .scaledToFit()
-                            .padding(.horizontal, 30)
-                        
-                        Text("새로운 친구")
-                            .font(.pretendard(.medium, size: 20))
-                            .foregroundStyle(.green100)
-                            .offset(x: 15, y: 5)
-                    }
+                    Text("새로운 친구")
+                        .font(.pretendard(.medium, size: 20))
+                        .foregroundStyle(.green100)
+                        .offset(x: 15, y: 5)
                 }
+                .buttonStyle(FriendChoiceButtonStyle(normalImage: .addNewFriend,
+                                                     pressedImage: .addNewFriendPressed))
+                .padding(.horizontal, 30)
                 
                 Spacer()
                 Spacer()
@@ -71,6 +64,23 @@ struct AddCatChoiceView: View {
                     .barIconAccessibility("뒤로 가기", image: .chevronLeft)
             },
                           trailing: {})
+        }
+    }
+}
+
+// MARK: - 버튼 스타일
+/// 누르는 동안 눌림 이미지로 바뀌는 친구 선택 버튼
+private struct FriendChoiceButtonStyle: ButtonStyle {
+    let normalImage: ImageResource
+    let pressedImage: ImageResource
+    
+    func makeBody(configuration: Configuration) -> some View {
+        ZStack {
+            Image(configuration.isPressed ? pressedImage : normalImage)
+                .resizable()
+                .scaledToFit()
+            
+            configuration.label   // 버튼 글자 ("만났던 친구")
         }
     }
 }
