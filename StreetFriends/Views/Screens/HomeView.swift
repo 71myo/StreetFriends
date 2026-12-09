@@ -14,6 +14,7 @@ struct HomeView: View {
     @Environment(DataRefreshCenter.self) private var refreshCenter
     @Environment(ICloudAccountMonitor.self) private var iCloudMonitor
     @State private var viewModel = HomeViewModel()
+    @State private var screenWidth: CGFloat = 0
     @AppStorage("isICloudBannerDismissed") private var isBannerDismissed = false
     
     private var shouldShowICloudBanner: Bool {
@@ -30,6 +31,7 @@ struct HomeView: View {
             if viewModel.isEmptyState {
                 EmptyCatView(iCloudStatus: iCloudMonitor.status)
                     .accessibilityHidden(viewModel.isSearching)
+                    .ignoresSafeArea(.keyboard)
             } else {
                 ScrollView {
                     VStack(spacing: 40) {
@@ -78,13 +80,20 @@ struct HomeView: View {
             }
         } //: ZSTACK
         .background(EdgeSwipePopEnabler())
-        .gesture(
-            DragGesture()
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            proxy.size.width
+        } action: { width in
+            screenWidth = width
+        }
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 20)
                 .onEnded { value in
                     let horizontalAmount = value.translation.width
                     let verticalAmount = value.translation.height
+                    // 고양이가 있을 때는 오른쪽 끝에서 시작한 스와이프만 (즐겨찾는 친구 가로 스크롤과 겹치지 않게)
+                    let isValidStart = viewModel.isEmptyState || value.startLocation.x > screenWidth - 30
                     
-                    if horizontalAmount < -20 && abs(horizontalAmount) > abs(verticalAmount) {
+                    if isValidStart && horizontalAmount < -20 && abs(horizontalAmount) > abs(verticalAmount) {
                         router.push(.addCatChoice)
                     }
                 }
