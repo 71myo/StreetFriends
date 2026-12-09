@@ -106,6 +106,12 @@ struct CatDetailView: View {
                         Menu {
                             if let cat = viewModel.cat {
                                 NavigationLink {
+                                    EncounterInputView(existingCat: cat, dismissesOnSave: true)
+                                } label: {
+                                    Text("추억쌓기")
+                                }
+                                
+                                NavigationLink {
                                     CatDetailEditView(cat: cat)
                                 } label: {
                                     Text("친구 수정")

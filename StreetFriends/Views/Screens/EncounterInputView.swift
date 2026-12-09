@@ -18,13 +18,16 @@ struct EncounterInputView: View {
     
     @FocusState private var isNoteFocused: Bool
     private let noteSectionID = "noteSection"
+    private let dismissesOnSave: Bool // true면 저장 후 이전 화면으로, false면 홈으로
     
     init(newCatName: String) {
         _viewModel = State(initialValue: EncounterInputViewModel(target: .newCat(name: newCatName)))
+        dismissesOnSave = false
     }
-    
-    init(existingCat: Cat) {
+
+    init(existingCat: Cat, dismissesOnSave: Bool = false) {
         _viewModel = State(initialValue: EncounterInputViewModel(target: .existingCat(existingCat)))
+        self.dismissesOnSave = dismissesOnSave
     }
     
     // MARK: - BODY
@@ -85,6 +88,12 @@ struct EncounterInputView: View {
                     toastCenter.show(.registerCat(name: name))
                 case .existingCat(let cat):
                     toastCenter.show(.addEncounter(name: cat.name))
+                }
+                
+                if dismissesOnSave {
+                    dismiss() // 상세에서 왔으면 상세로
+                } else {
+                    router.popToRoot() // 홈의 추억쌓기에서 왔으면 홈으로
                 }
                 router.popToRoot()
             }
