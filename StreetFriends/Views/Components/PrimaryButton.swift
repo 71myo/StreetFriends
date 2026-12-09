@@ -23,7 +23,7 @@ enum AppPrimaryButtonKind {
     var colors: (bg: Color, pressed: Color, disabled: Color, text: Color, disabledText: Color) {
         switch self {
         case .next:
-            return (bg: .blue10, pressed: .blue30, disabled: .netural30,
+            return (bg: .blue10, pressed: .blue70, disabled: .netural30,
                     text: .netural80, disabledText: .netural20)
         case .save:
             return (bg: .blue50, pressed: .blue70, disabled: .netural30,
