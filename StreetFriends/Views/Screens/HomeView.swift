@@ -30,6 +30,7 @@ struct HomeView: View {
             if viewModel.isEmptyState {
                 EmptyCatView(iCloudStatus: iCloudMonitor.status)
                     .accessibilityHidden(viewModel.isSearching)
+                    .ignoresSafeArea(.keyboard)
             } else {
                 ScrollView {
                     VStack(spacing: 40) {
