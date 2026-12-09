@@ -183,6 +183,8 @@ struct StreetFriendsWidget: Widget {
                 StreetFriendsWidgetEntryView(entry: entry)
             }
         }
+        .configurationDisplayName("길거리친구들")
+        .description("최근에 만난 친구를 보여 줘요. 월말엔 이달의 친구도 알려 줘요.")
         .supportedFamilies([.systemSmall])
         .contentMarginsDisabled()
     }
