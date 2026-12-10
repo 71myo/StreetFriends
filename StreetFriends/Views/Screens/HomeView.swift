@@ -109,7 +109,11 @@ struct HomeView: View {
         .safeAreaInset(edge: .top) {
             VStack {
                 NavigationBar(title: "친구들",
-                              leading: {},
+                              leading: {
+                    Button { router.push(.settings) }
+                    label: { Image(.setting).barIconTapArea() }
+                        .barIconAccessibility("설정", image: .setting)
+                },
                               trailing: {
                     HStack(spacing: 0) {
                         Button { viewModel.isSearching = true }

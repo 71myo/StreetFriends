@@ -11,6 +11,7 @@ struct ToastMessage: View {
     enum Kind: Equatable {
         case registerCat(name: String)
         case addEncounter(name: String)
+        case emailCopied
         
         var message: String {
             switch self {
@@ -18,6 +19,8 @@ struct ToastMessage: View {
                 return "\(name)\(name.eulReul) 친구로 등록했어요"
             case .addEncounter(let name):
                 return "\(name)\(name.waGwa)의 추억을 쌓았어요"
+            case .emailCopied:
+                return "메일 주소를 복사했어요"
             }
         }
     }

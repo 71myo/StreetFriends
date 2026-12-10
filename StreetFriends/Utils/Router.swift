@@ -28,4 +28,5 @@ enum Route: Hashable {
     case catNameInput
     case encounterInput(catName: String)
     case catDetail(catID: UUID)
+    case settings
 }
