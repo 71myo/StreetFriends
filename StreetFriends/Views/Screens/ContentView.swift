@@ -47,6 +47,7 @@ struct ContentView: View {
                         case .encounterInput(let name): EncounterInputView(newCatName: name)
                         case .catDetail(let catID):
                             CatDetailView(catID: catID)
+                        case .settings: SettingsView()
                         }
                     }
             }
