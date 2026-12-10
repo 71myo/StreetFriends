@@ -10,6 +10,7 @@ import SwiftUI
 struct SettingsView: View {
     // MARK: - PROPERTIES
     @Environment(Router.self) private var router
+    @Environment(ToastCenter.self) private var toastCenter
     @State private var viewModel = SettingsViewModel()
 
     // MARK: - BODY
@@ -20,7 +21,11 @@ struct SettingsView: View {
             VStack(spacing: 12) {
                 SettingsRow(title: "알림 설정") { }
                 SettingsRow(title: "자주 묻는 질문") { viewModel.presentedWebPage = .faq }
-                SettingsRow(title: "문의하기") { }
+                SettingsRow(title: "문의하기") {
+                    if viewModel.contact() == .copiedEmail {
+                        toastCenter.show(.emailCopied)
+                    }
+                }
                 SettingsRow(title: "개인정보 처리방침") { viewModel.presentedWebPage = .privacyPolicy }
                 SettingsRow(title: "오픈소스 라이선스") { viewModel.presentedWebPage = .openSourceLicense }
                 SettingsInfoRow(title: "버전", value: viewModel.versionText)
@@ -37,6 +42,11 @@ struct SettingsView: View {
         }
         .sheet(item: $viewModel.presentedWebPage) { page in
             SafariView(url: page.url)
+        }
+        .sheet(isPresented: $viewModel.isShowingMailComposer) {
+            MailComposeView(recipient: AppLinks.supportEmail,
+                            subject: viewModel.mailSubject,
+                            body: viewModel.mailBody)
         }
     }
 }
@@ -90,5 +100,6 @@ private struct SettingsInfoRow: View {
     NavigationStack {
         SettingsView()
             .environment(Router())
+            .environment(ToastCenter())
     }
 }
