@@ -38,8 +38,11 @@ struct ToastMessage: View {
             .minimumScaleFactor(0.8)
             .padding(.horizontal, 16)
             .frame(maxWidth: .infinity, minHeight: 48)
-            .background(.blue60, in: RoundedRectangle(cornerRadius: 8))
-            .shadow(color: .black.opacity(0.2), radius: 4, x: 0, y: 2)
+            .background(
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(.blue60)
+                    .shadow(color: .black.opacity(0.2), radius: 4, x: 0, y: 2)
+            )
             .padding(.horizontal, 50)
             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
