@@ -121,6 +121,7 @@ struct StreetFriendsWidgetEntryView : View {
             if entry.isEmpty {
                 Image(.mysteryCat)
                     .resizable()
+                    .widgetAccentedRenderingMode(.accentedDesaturated)
                     .scaledToFit()
                     .padding()
             } else {
@@ -128,6 +129,7 @@ struct StreetFriendsWidgetEntryView : View {
                    let uiImage = WidgetImageDownsampler.makeThumbnail(from: data, maxPixel: maxPixel) {
                     Image(uiImage: uiImage)
                         .resizable()
+                        .widgetAccentedRenderingMode(.accentedDesaturated)
                         .scaledToFill()
                         .clipped()
                     
@@ -163,6 +165,7 @@ struct StreetFriendsWidgetEntryView : View {
                 } else {
                     Image(.mysteryCat)
                         .resizable()
+                        .widgetAccentedRenderingMode(.accentedDesaturated)
                         .scaledToFit()
                         .padding()
                 }

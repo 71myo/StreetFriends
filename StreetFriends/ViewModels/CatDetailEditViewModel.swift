@@ -19,6 +19,9 @@ final class CatDetailEditViewModel {
     var profilePhotoData: Data
     var pickedPhotoData: Data?
     
+    // 첫 만남으로 고를 수 있는 마지막 날짜(가장 오래된 추억 날짜, 없으면 오늘)
+    let latestFirstMetDate: Date
+    
     // UI 상태
     var isSaving: Bool = false
     var error: String?
@@ -36,13 +39,17 @@ final class CatDetailEditViewModel {
     init(cat: Cat) {
         self.cat = cat
         
+        let earliestEncounter = cat.encounterList.min(by: { $0.date < $1.date })
+        let latestFirstMetDate = min(earliestEncounter?.date ?? .now, .now)
+        
         // 초기 편집값 세팅
-        let firstMetDate = cat.firstMetDate ?? cat.encounterList.min(by: { $0.date < $1.date })?.date ?? .now
+        let firstMetDate = min(cat.firstMetDate ?? latestFirstMetDate, latestFirstMetDate)
         let photo = cat.profilePhoto ?? cat.encounterList.min(by: { $0.date < $1.date })?.photo ?? Data()
         
         self.name = cat.name
         self.firstMetDate = firstMetDate
         self.profilePhotoData = photo
+        self.latestFirstMetDate = latestFirstMetDate
         
         // 스냅샷 저장
         self.initialName = cat.name

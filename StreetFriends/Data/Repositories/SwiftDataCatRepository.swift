@@ -42,9 +42,10 @@ final class SwiftDataCatRepository: CatRepository {
         photoData: Data
     ) throws {
         let encounter = Encounter(date: date, note: note, photo: photoData, cat: cat)
-        cat.addEncounter(encounter)
+        let firstMetDateChanged = cat.addEncounter(encounter)
         try context.save()
         WidgetCenter.shared.reloadAllTimelines()
+        if firstMetDateChanged { rescheduleAnniversaries() } // 첫 만남이 바뀌면 기념일 알림도 다시
     }
     
     func fetchAllCats() throws -> [Cat] {
@@ -103,8 +104,10 @@ final class SwiftDataCatRepository: CatRepository {
         encounter.date = date
         encounter.note = note
         encounter.photo = photo
+        let firstMetDateChanged = encounter.cat?.updateFirstMetDate(with: date) ?? false
         try context.save()
         WidgetCenter.shared.reloadAllTimelines()
+        if firstMetDateChanged { rescheduleAnniversaries() }
     }
     
     // Notification
