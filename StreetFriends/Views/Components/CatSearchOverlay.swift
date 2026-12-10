@@ -66,7 +66,6 @@ struct CatSearchOverlay: View {
                         }
                     }
                 }
-                .transition(.move(edge: .top))
             }
             .accessibilityAddTraits(.isModal)
             .accessibilityAction(.escape) {

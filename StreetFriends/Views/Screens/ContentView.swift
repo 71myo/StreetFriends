@@ -16,6 +16,7 @@ struct ContentView: View {
     // MARK: - PROPERTY
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var router = Router()
     @State private var isLaunch: Bool = true
     @State private var deepLink = DeepLinkStore.shared
@@ -61,7 +62,7 @@ struct ContentView: View {
                     ToastMessage(kind: toast.kind)
                         .padding(.top, 20)
                         .id(toast.id)
-                        .transition(.move(edge: .top).combined(with: .opacity))
+                        .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
                         .allowsHitTesting(false) // 토스트 중에도 버튼 눌리도록
                         .accessibilityHidden(true)
                 }
