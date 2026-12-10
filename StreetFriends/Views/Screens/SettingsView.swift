@@ -19,10 +19,10 @@ struct SettingsView: View {
             
             VStack(spacing: 12) {
                 SettingsRow(title: "알림 설정") { }
-                SettingsRow(title: "자주 묻는 질문") { }
+                SettingsRow(title: "자주 묻는 질문") { viewModel.presentedWebPage = .faq }
                 SettingsRow(title: "문의하기") { }
-                SettingsRow(title: "개인정보 처리방침") { }
-                SettingsRow(title: "오픈소스 라이선스") { }
+                SettingsRow(title: "개인정보 처리방침") { viewModel.presentedWebPage = .privacyPolicy }
+                SettingsRow(title: "오픈소스 라이선스") { viewModel.presentedWebPage = .openSourceLicense }
                 SettingsInfoRow(title: "버전", value: viewModel.versionText)
             }
             .padding(.horizontal, 20)
@@ -34,6 +34,9 @@ struct SettingsView: View {
                 Button { router.pop() }
                 label: { Image(.chevronLeftPaper).barIconTapArea()}.barIconAccessibility("뒤로 가기", image: .chevronLeft) },
                           trailing: {})
+        }
+        .sheet(item: $viewModel.presentedWebPage) { page in
+            SafariView(url: page.url)
         }
     }
 }
