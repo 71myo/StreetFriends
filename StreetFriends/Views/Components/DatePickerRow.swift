@@ -26,7 +26,6 @@ struct DatePickerRow: View {
                            in: ...latestDate, // 이 날짜 이후는 선택 불가 (기본: 미래 날짜 방지)
                            displayedComponents: .date)
                 .labelsHidden()
-                .tint(.green60)
                 .colorMultiply(.clear)
             }
     }

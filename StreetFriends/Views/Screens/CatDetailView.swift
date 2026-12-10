@@ -127,12 +127,12 @@ struct CatDetailView: View {
                                 ) { Text("친구 공유") }
                             }
                             
-                            Button("친구 삭제") {
+                            Button("친구 삭제", role: .destructive) {
                                 showDeleteAlert = true
                             }
                         } label: {
                             Image(.morePaper)
-                                .barIconTapArea() 
+                                .barIconTapArea()
                         }
                         .barIconAccessibility("더보기", image: .more)
                     }

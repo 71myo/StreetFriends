@@ -122,6 +122,7 @@ struct CustomAlert: View {
                     } label: {
                         Text(rightTitle)
                             .font(.pretendard(.regular, size: 17))
+                            .foregroundStyle(.netural80)
                     }
                     .disabled(!isRightEnabled)
                     

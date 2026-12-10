@@ -24,7 +24,6 @@ struct NoteEditorCard: View {
                     .font(.pretendard(.regular, size: 16))
                     .foregroundStyle(.netural80)
                     .autocorrectionDisabled()
-                    .tint(.blue50)
                     .accessibilityLabel("친구 일지")
                     .accessibilityHint(text.isEmpty ? placeholder : "")
                     .accessibilityAction(named: "키보드 내리기") {

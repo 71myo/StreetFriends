@@ -122,7 +122,7 @@ struct EncounterDetailView: View {
                             ) { Text("추억 공유") }
                         }
                         
-                        Button("추억 삭제") {
+                        Button("추억 삭제", role: .destructive) {
                             showDeleteAlert = true
                         }
                     } label: {

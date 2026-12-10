@@ -37,7 +37,6 @@ struct AppInputField: View {
                 }
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-                .tint(.green70)
                 .font(.pretendard(.regular, size: fontSize))
                 .accessibilityHint(accessibilityHintText)
             
