@@ -52,7 +52,7 @@ struct SectionHeaderView<Destination: View>: View {
 }
 
 #Preview("PLAIN") {
-    SectionHeaderView(type: .plain, title: "가장 자주 만난 친구", destination: {})
+    SectionHeaderView(type: .plain, title: "12월의 단골 친구", destination: {})
 }
 
 #Preview("NAVIGATION") {

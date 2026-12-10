@@ -34,6 +34,7 @@ final class HomeViewModel {
     
     // 한 달 동안 가장 많이 만난 고양이 (load할 때 계산)
     private(set) var monthlyTopCat: MonthlyTopCat.Result?
+    private(set) var monthlyTopCatTitle: String = "" // 예: "12월의 단골 친구"
     
     @MainActor
     func load(repo: CatRepository) {
@@ -46,6 +47,7 @@ final class HomeViewModel {
             allCats = try repo.fetchAllCats()
             favorites = allCats.filter(\.isFavorite)
             monthlyTopCat = Self.topCatInThisMonth(from: allCats)
+            monthlyTopCatTitle = "\(Calendar.current.component(.month, from: .now))월의 단골 친구"
         } catch {
             self.error = error.localizedDescription
         }

@@ -151,7 +151,7 @@ struct StreetFriendsWidgetEntryView : View {
                             .offset(x: -5, y: 15)
 
                         VStack(alignment: .leading, spacing: 3) {
-                            Text("\(month)월, 가장 자주 만난")
+                            Text("\(month)월의 단골 친구")
                                 .font(.pretendard(.medium, size: 12))
                             Text(entry.catName)
                                 .font(.pretendard(.semiBold, size: 14))
@@ -187,7 +187,7 @@ struct StreetFriendsWidget: Widget {
             }
         }
         .configurationDisplayName("길거리친구들")
-        .description("최근에 만난 친구를 보여 줘요. 월말엔 이달의 친구도 알려 줘요.")
+        .description("최근에 만난 친구를 보여 줘요. 월말엔 이달의 단골 친구도 알려 줘요.")
         .supportedFamilies([.systemSmall])
         .contentMarginsDisabled()
     }

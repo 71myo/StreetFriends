@@ -35,10 +35,10 @@ struct HomeView: View {
             } else {
                 ScrollView {
                     VStack(spacing: 40) {
-                        // MARK: - 가장 자주 만난 친구 섹션
+                        // MARK: - 단골 친구 섹션
                         VStack(spacing: 12) {
                             SectionHeaderView(type: .plain,
-                                              title: "가장 자주 만난 친구", destination: {})
+                                              title: viewModel.monthlyTopCatTitle, destination: {})
                             
                             if let top = viewModel.monthlyTopCat {
                                 PolaroidCardView(info: .home(cat: top.cat, catImageData: top.cat.profilePhoto,
