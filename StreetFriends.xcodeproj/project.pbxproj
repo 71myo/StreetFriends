@@ -491,7 +491,7 @@
 				DEVELOPMENT_TEAM = 92U58L5CU9;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StreetFriendsWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = StreetFriendsWidget;
+				INFOPLIST_KEY_CFBundleDisplayName = "길거리친구들";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -527,7 +527,7 @@
 				DEVELOPMENT_TEAM = 92U58L5CU9;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StreetFriendsWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = StreetFriendsWidget;
+				INFOPLIST_KEY_CFBundleDisplayName = "길거리친구들";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
 				LD_RUNPATH_SEARCH_PATHS = (
