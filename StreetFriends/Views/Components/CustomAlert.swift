@@ -38,7 +38,7 @@ struct CustomAlert: View {
             return "삭제 후에는 목록에서\n더 이상 볼 수 없어요."
             
         case .save:
-            return "변경한 내용은 저장되지 않습니다."
+            return "변경한 내용은 저장되지 않아요."
         }
     }
 
@@ -47,7 +47,7 @@ struct CustomAlert: View {
         case .delete, .deleteEncounter:
             "삭제"
         case .save:
-            "뒤로가기"
+            "뒤로 가기"
         }
     }
     
