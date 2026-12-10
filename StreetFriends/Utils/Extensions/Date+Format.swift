@@ -28,3 +28,9 @@ extension Date {
         self.formatted(.dateTime.year().month().locale(Locale(identifier: "ko_KR")))
     }
 }
+
+extension Date {
+    var fullDateKR: String {
+        self.formatted(.dateTime.year().month().day().locale(Locale(identifier: "ko_KR")))
+    }
+}

@@ -87,7 +87,11 @@ struct EncounterInputView: View {
                 case .newCat(let name):
                     toastCenter.show(.registerCat(name: name))
                 case .existingCat(let cat):
-                    toastCenter.show(.addEncounter(name: cat.name))
+                    if let moved = viewModel.movedFirstMetDate {
+                        toastCenter.show(.firstMetDateMoved(date: moved))
+                    } else {
+                        toastCenter.show(.addEncounter(name: cat.name))
+                    }
                 }
                 
                 if dismissesOnSave {
@@ -95,7 +99,6 @@ struct EncounterInputView: View {
                 } else {
                     router.popToRoot() // 홈의 추억쌓기에서 왔으면 홈으로
                 }
-                router.popToRoot()
             }
             .padding(.horizontal, 20).padding(.vertical, 12)
             .background(Color.white)
@@ -114,6 +117,7 @@ struct EncounterInputView: View {
 #Preview("Existing Cat Flow") {
     EncounterInputView(existingCat: .previewOne)
         .environment(Router())
+        .environment(ToastCenter())
         .environment(\.catRepository, PreviewCatRepository())
 }
 #endif

@@ -10,6 +10,7 @@ import SwiftUI
 struct EncounterDetailEditView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.catRepository) private var catRepository
+    @Environment(ToastCenter.self) private var toastCenter
     
     @State private var viewModel: EncounterDetailEditViewModel
     @State private var pickedImage: UIImage? // UI 표시용
@@ -88,7 +89,11 @@ struct EncounterDetailEditView: View {
             .background(Color.white)
         }
         .onChange(of: viewModel.shouldDismiss) { _, go in
-            if go { dismiss() }
+            guard go else { return }
+            if let moved = viewModel.movedFirstMetDate {
+                toastCenter.show(.firstMetDateMoved(date: moved))
+            }
+            dismiss()
         }
         .overlay {
             if viewModel.showDiscardAlert {
@@ -109,5 +114,6 @@ struct EncounterDetailEditView: View {
     
     EncounterDetailEditView(encounterID: encounter.id)
         .environment(\.catRepository, repo)
+        .environment(ToastCenter())
 }
 #endif

@@ -22,6 +22,7 @@ final class EncounterInputViewModel {
     
     // UI 상태
     var isSaving: Bool = false
+    private(set) var movedFirstMetDate: Date? // 저장하면서 첫만남이 앞당겨졌으면 그 날짜
     
     // 사진 + 노트 필수
     var canSave: Bool {
@@ -61,7 +62,11 @@ final class EncounterInputViewModel {
                 )
                 
             case .existingCat(let cat):
+                let before = cat.firstMetDate
                 try repo.addEncounter(to: cat, date: date, note: note, photoData: photoData)
+                if let after = cat.firstMetDate, after != before {
+                    movedFirstMetDate = after
+                }
             }
             return true
         } catch {

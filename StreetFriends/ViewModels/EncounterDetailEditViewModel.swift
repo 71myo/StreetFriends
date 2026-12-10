@@ -35,6 +35,7 @@ final class EncounterDetailEditViewModel {
     var error: String?
     var showDiscardAlert: Bool = false
     var shouldDismiss: Bool = false
+    private(set) var movedFirstMetDate: Date? // 저장하면서 첫 만남이 앞당겨졌으면 그 날짜
     
     // 변경/저장 가능 여부
     var hasUnsavedChanges: Bool {
@@ -116,12 +117,19 @@ final class EncounterDetailEditViewModel {
         defer { isSaving = false }
         
         do {
+            let cat = try repo.fetchEncounter(id: encounterID)?.cat
+            let before = cat?.firstMetDate
+            
             try repo.updateEncounter(
                 id: encounterID,
                 date: date,
                 note: note,
                 photo: currentPhotoData
             )
+            
+            if let after = cat?.firstMetDate, after != before {
+                movedFirstMetDate = after
+            }
             return true
         } catch {
             self.error = error.localizedDescription
