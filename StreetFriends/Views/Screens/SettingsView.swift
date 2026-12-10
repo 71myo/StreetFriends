@@ -11,6 +11,7 @@ struct SettingsView: View {
     // MARK: - PROPERTIES
     @Environment(Router.self) private var router
     @Environment(ToastCenter.self) private var toastCenter
+    @Environment(\.openURL) private var openURL
     @State private var viewModel = SettingsViewModel()
 
     // MARK: - BODY
@@ -19,7 +20,13 @@ struct SettingsView: View {
             Background()
             
             VStack(spacing: 12) {
-                SettingsRow(title: "알림 설정") { }
+                SettingsRow(title: "알림 설정") {
+                    Task {
+                        if let url = await viewModel.notificationSettingsURL() {
+                            openURL(url)
+                        }
+                    }
+                }
                 SettingsRow(title: "자주 묻는 질문") { viewModel.presentedWebPage = .faq }
                 SettingsRow(title: "문의하기") {
                     if viewModel.contact() == .copiedEmail {

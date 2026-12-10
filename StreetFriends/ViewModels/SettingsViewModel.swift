@@ -9,6 +9,7 @@ import Foundation
 import Observation
 import MessageUI
 import UIKit
+import UserNotifications
 
 /// 설정에서 앱 안 브라우저로 여는 페이지
 enum SettingsWebPage: String, Identifiable {
@@ -79,5 +80,19 @@ final class SettingsViewModel {
         return withUnsafeBytes(of: &systemInfo.machine) { buffer in
             String(decoding: buffer.prefix { $0 != 0 }, as: UTF8.self)
         }
+    }
+    
+    // MARK: - 알림 설정
+    /// 권한을 아직 안 물어봤으면 팝업을 띄우고 nil, 이미 정해졌으면 iOS 설정 앱의 알림 화면 주소를 돌려줌
+    @MainActor
+    func notificationSettingsURL() async -> URL? {
+        let center = UNUserNotificationCenter.current()
+        let settings = await center.notificationSettings()
+        
+        if settings.authorizationStatus == .notDetermined {
+            _ = try? await center.requestAuthorization(options: [.alert, .sound])
+            return nil
+        }
+        return URL(string: UIApplication.openNotificationSettingsURLString)
     }
 }
