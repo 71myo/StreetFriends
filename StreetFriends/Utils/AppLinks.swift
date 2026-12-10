@@ -8,8 +8,8 @@
 import Foundation
 
 enum AppLinks {
-    static let faq = URL(string: "https://breakthemold.notion.site/431da78ef99e80e283e4c48c3c7ef8bc")!
-    static let privacyPolicy = URL(string: "https://breakthemold.notion.site/431da78ef99e80adac41c025bcf339d6")!
-    static let openSourceLicense = URL(string: "https://breakthemold.notion.site/432da78ef99e80c4be0aeb28f89cfdfc")!
+    static let faq = URL(string: "https://streetfriends.notion.site/432d9077fb0180b89cace00f6eff6a97")!
+    static let privacyPolicy = URL(string: "https://streetfriends.notion.site/432d9077fb0180aa8184f4db31374573")!
+    static let openSourceLicense = URL(string: "https://streetfriends.notion.site/432d9077fb0180dcafcae63c7d968002")!
     static let supportEmail = "stfriends.app@gmail.com"
 }
