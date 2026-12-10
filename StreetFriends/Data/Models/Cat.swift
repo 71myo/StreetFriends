@@ -14,7 +14,7 @@ final class Cat: Identifiable {
     
     var name: String = ""
     var creationDate: Date = Date.now // 등록 시각(정렬용)
-    var firstMetDate: Date? // 첫만남(사용자가 수정 가능, 수정해도 Encounter.date는 수정 안 됨)
+    var firstMetDate: Date? // 첫만남(사용자가 수정 가능, 모든 추억과 같거나 이전이어야 함)
     var profilePhoto: Data? // 첫 Encounter.photo로 초기화
     var isFavorite: Bool = false
     
@@ -39,13 +39,30 @@ final class Cat: Identifiable {
     }
     
     // MARK: - FUNCTION
-    func addEncounter(_ encounter: Encounter) {
+    @discardableResult
+    func addEncounter(_ encounter: Encounter) -> Bool {
         if encounters == nil { encounters = [] }
         encounters?.append(encounter)
         encounter.cat = self
         
         if profilePhoto == nil { profilePhoto = encounter.photo }
-        if firstMetDate == nil { firstMetDate = encounter.date }
+        return updateFirstMetDate(with: encounter.date)
+    }
+    
+    /// 첫 만남은 모든 추억과 같은 날이거나 그보다 이전이어야 함
+    /// - 이 날짜가 첫 만남보다 이전 날이면 첫 만남을 앞당김
+    /// - Returns: 기존 첫 만남이 앞당겨졌으면 true
+    @discardableResult
+    func updateFirstMetDate(with date: Date, calendar: Calendar = .current) -> Bool {
+        guard let firstMetDate else {
+            self.firstMetDate = date
+            return false
+        }
+        guard calendar.startOfDay(for: date) < calendar.startOfDay(for: firstMetDate) else {
+            return false
+        }
+        self.firstMetDate = date
+        return true
     }
 }
 
