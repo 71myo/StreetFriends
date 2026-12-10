@@ -165,6 +165,7 @@ struct StreetFriendsWidgetEntryView : View {
                 } else {
                     Image(.mysteryCat)
                         .resizable()
+                        .widgetAccentedRenderingMode(.accentedDesaturated)
                         .scaledToFit()
                         .padding()
                 }
