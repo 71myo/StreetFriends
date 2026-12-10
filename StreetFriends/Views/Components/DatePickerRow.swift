@@ -10,6 +10,7 @@ import SwiftUI
 struct DatePickerRow: View {
     let title: String
     @Binding var date: Date
+    var latestDate: Date = .now // 고를 수 있는 마지막 날짜 (기본값: 오늘)
     
     var body: some View {
         Text(date.formattedDot)
@@ -22,7 +23,7 @@ struct DatePickerRow: View {
             .accessibilityHidden(true)
             .overlay(alignment: .trailing) {
                 DatePicker(title, selection: $date,
-                           in: ...Date(), // 미래 날짜 선택 방지
+                           in: ...latestDate, // 이 날짜 이후는 선택 불가 (기본: 미래 날짜 방지)
                            displayedComponents: .date)
                 .labelsHidden()
                 .tint(.green60)
